@@ -5,6 +5,8 @@ namespace App\Console\Commands;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Http;
+//use League\Uri\Http;
 
 #[Signature('weather:show')]
 #[Description('Command description')]
@@ -15,6 +17,8 @@ class WeatherCommand extends Command
      */
     public function handle()
     {
-        $this->info('command is work');
+       $response = Http::get('https://api.open-meteo.com/v1/forecast?latitude=56.63&longitude=47.89&daily=temperature_2m_min,temperature_2m_max&timezone=auto&forecast_days=7');
+
+        dd($response->status(), $response->json());
     }
 }
