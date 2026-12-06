@@ -6,8 +6,9 @@ use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Http;
+use function Laravel\Prompts\text;
 
-#[Signature('weather:show {city}')]
+#[Signature('weather:show {city?}')]
 #[Description('Просмотр погоды на неделю')]
 class WeatherCommand extends Command
 {
@@ -17,12 +18,12 @@ class WeatherCommand extends Command
     public function handle()
     {
 
-        $city = $this->argument('city');
+        $city = $this->argument('city') ?? text('Введите название города');
         // Поиск города
         $geo = Http::get('https://geocoding-api.open-meteo.com/v1/search', [
             'name' => $city,
-            'count' => 5,
-            'language' => 'ru',
+            'count' => 1,
+            'language' => 'ru'
         ]);
         $coordinates = $geo->json('results.0');
 
